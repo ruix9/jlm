@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>讲李貌观察记录 · 云溯限定版</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root{--bg:#fff7f4;--card:#ffffffd9;--ink:#3c2c2a;--muted:#806862;--accent:#d88984;--accent2:#f4c8bd;--line:#efd8d1;--shadow:0 18px 46px rgba(98,58,48,.10)}
+    *{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 12% -8%,#ffe5de 0,transparent 34%),linear-gradient(180deg,#fff7f4,#fffdfb 52%,#fff7f4);line-height:1.8}
+    .wrap{max-width:1100px;margin:0 auto;padding:34px 18px 80px}.hero{border:1px solid var(--line);border-radius:34px;padding:58px 28px;text-align:center;background:linear-gradient(135deg,#fff 0%,#fff0eb 100%);box-shadow:var(--shadow);margin:18px 0 28px}.badge{display:inline-block;border:1px solid #efd1ca;border-radius:999px;padding:8px 14px;background:#fff8f5;color:#aa6964;font-weight:700;margin-bottom:16px}.hero h1{font-family:"Songti SC","STSong",serif;font-size:54px;line-height:1.15;margin:0 0 12px;letter-spacing:.04em}.hero p{max-width:780px;margin:0 auto;color:var(--muted);font-size:18px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.metric,.card{background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow)}.metric{text-align:center;padding:22px 12px}.num{font-size:38px;font-weight:800;color:#b96c68;line-height:1.1}.label{font-size:14px;color:var(--muted);margin-top:8px}.card{padding:26px;margin:18px 0}.card h2{font-family:"Songti SC","STSong",serif;font-size:29px;margin:0 0 10px}.soft{color:var(--muted);margin:0 0 8px}.quote{font-family:"Songti SC","STSong",serif;background:#fff5f1;border-left:5px solid var(--accent);padding:18px 22px;border-radius:18px;color:#573b37}.charts{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:stretch}.chartbox{height:420px;padding:18px}.timeline{display:grid;gap:10px}.timeline div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px 18px}.timeline b{color:#b96c68}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.raw{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;font-size:15px;color:#4a3935;overflow:auto}.footer h1{font-size:38px}.small{font-size:13px;color:#947771}@media(max-width:850px){.grid,.charts,.two{grid-template-columns:1fr}.hero h1{font-size:40px}.chartbox{height:360px}.wrap{padding:20px 12px 60px}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <div class="badge">云溯限定版 · 只给讲李貌看的互动报告</div>
+    <h1>讲李貌观察记录</h1>
+    <p>不是统计，是我记住你的方式。<br>从一次直播开始，到十三次线下见面；从“我叫云溯”，到你笃定记得我有三个 ID。</p>
+  </section>
+
+  <section class="grid">
+    <div class="metric"><div class="num">13次</div><div class="label">线下见面</div></div>
+    <div class="metric"><div class="num">176min</div><div class="label">总计见面</div></div>
+    <div class="metric"><div class="num">128min</div><div class="label">只有我和你的时间</div></div>
+    <div class="metric"><div class="num">79.5min</div><div class="label">聊天时长</div></div>
+  </section>
+
+  <section class="card"><h2>一切的开始</h2><div class="quote">你去年的一次直播让我印象深刻，你说转行的时候一个月投了一千多份简历，这实在是激励到那时的我了，这比828的帅气鹦鹉哥更让我记忆深刻和触动。</div><p class="soft">所以这份整理不是从拍照开始的，是从“那时候的我真的被你鼓励到”开始的。</p></section>
+
+  <section class="card"><h2>见面时间线：从 1.16 到 4.26</h2><p class="soft">有些见面很短，有些聊天很长；但它们连起来，好像就变成了一条只有我们知道的进度条。</p><div class="chartbox"><canvas id="timeChart"></canvas></div></section>
+
+  <section class="charts">
+    <div class="card"><h2>我们把 128 分钟用在了哪里</h2><p class="soft">拍照 48.5 分钟，聊天 79.5 分钟。看起来是来拍照的，结果更多时间都在聊天。</p><div class="chartbox"><canvas id="pieChart"></canvas></div></div>
+    <div class="card"><h2>高频互动排行榜</h2><p class="soft">如果次数能说明一点点什么，那最明显的是：贴脸、捧脸、夸你帅，以及不知为何总在给你降温。</p><div class="chartbox"><canvas id="rankChart"></canvas></div></div>
+  </section>
+
+  <section class="card"><h2>ID 记忆进度条</h2><p class="soft">这部分建议你认真看，因为这是整份报告里我最得意的一条线：从我告诉你，到你接出来，再到你替别人补课。</p><div class="timeline">
+    <div><b>4.4 & 4.12</b> · 告诉你我叫云溯</div>
+    <div><b>4.18</b> · 我说云，你接出了溯</div>
+    <div><b>4.24</b> · 你基本记得了云溯</div>
+    <div><b>4.25</b> · 直接说出全名</div>
+    <div><b>4.26</b> · 偷偷给沫宸补课，并记住云溯、柠檬、铃兰与月</div>
+    <div><b>5.1</b> · 朋友帮我 CP 远集，你笃定记得我有包括云溯、柠檬在内的三个 ID</div>
+  </div></section>
+
+  <section class="two">
+    <div class="card"><h2>达成浪漫过敏成就</h2><p class="soft">4.4 连续拒绝你三次：拒绝你的“把自己送你”，拒绝花代表你的心意，拒绝贴贴脸，而且都发生在开场一分钟内。</p><div class="quote">结论：不是不浪漫，是反应太快，来不及承认。</div></div>
+    <div class="card"><h2>奇怪但合理的默契</h2><p class="soft">我们俩的手黑手白争论 *5，你说我笨蛋 *1；你太热需要握手分担热量凉快些 *8。</p><div class="quote">有些互动很难归类，所以只能暂时命名为：讲李貌限定版默契。</div></div>
+  </section>
+
+  <section class="card"><h2>原始记录全文</h2><p class="soft">以下为原样保留的整理内容，没有删减；前面的图表和小标题，只是把它换成了更适合给你看的样子。</p><div class="raw">讲李貌
+
+一切的开始：你去年的一次直播让我印象深刻，你说转行的时候一个月投了一千多份简历，这实在是激励到那时的我了，这比828的帅气鹦鹉哥更让我记忆深刻和触动。
+
+
+拍照：
+贴脸拍*10
+捧脸拍*10
+眼睛比心*4
+收下巴*4
+
+夸团子*3
+
+由于情不自禁沉浸在你的美貌里：
+夸你帅*10
+夸你好小的脸*8
+
+你太热需要握手分担热量凉快些*8
+
+一些被迫夸讲：
+讲李貌哥哥好man啊*2
+讲李貌哥哥好聪明*1
+
+中医和玄学：
+看手相*5
+讨论八字和因果*2
+推荐艾灸*2（虽然至今还未开始）
+把脉*1
+收获：手腕旧伤教我拨手臂的一根筋*1，瘦腰的按摩手法*1
+
+关于工作：
+聊你的工作*2
+聊我的工作*2
+
+
+夸我的：
+身高*2
+性格好*1
+
+我夸你的：
+和你超有氛围感*2
+
+
+争论：
+我们俩的手黑手白争论*5（包括被污蔑用素颜霜1次啊，我没有用啊！）
+你说我笨蛋*1
+
+
+一些其他人的存在感：
+沫宸*9（其中你说他帅*2，为他开脱记不住我名字*1，父与子*3）
+我主动提其他嘉宾*4（为了告诉你你是我最喜欢的所以自信一点吧*3，玩外号游戏*1）
+
+我的id：
+4.4和4.12告诉你我叫云溯
+4.18我说云你接出了溯
+4.24号你基本记得了云溯
+4.25号直接说出全名
+4.26号甚至偷偷给沫宸补课，且竟然记住了我的三个ID：我一直跟你说的云溯，朋友喊我的微信id柠檬，以及连朋友都没记住的抖音id铃兰与月。
+5.1号朋友帮我CP远集，你很笃定记得我有包括云溯、柠檬在内的三个id。
+
+
+达成浪漫过敏成就：
+4.4连续拒绝你三次：拒绝你的“把自己送你”，拒绝花代表你的心意，拒绝贴贴脸，这些竟然都在开场一分钟内发生。
+
+
+第一次见面：1.16上海，9分钟
+1. 拍照时长1min，聊天8min
+
+第二次见面：1.17杭州，10分钟
+1. 拍照时长4.5min，聊天5.5min
+
+第三次见面：1.24杭州，3分钟
+1. 拍照时长3min，聊天0min。
+
+第四次见面：1.25无锡，9分钟
+1. 拍照时长5min，聊天4min
+
+第五次见面：1.31上海，9分钟
+1. 拍照时长6min，聊天3min
+
+第六次见面：2.28杭州，12分钟
+1. 拍照时长5min，聊天7min
+
+第七次见面，3.14杭州，15分钟
+1. 拍照时长3.5min，聊天11.5min
+
+第八次见面，4.4杭州，15分钟
+1. 拍照时长3min，聊天12min
+
+第九次见面，4.12昆山，3分钟
+1. 拍照时长1.5min，聊天1.5min
+
+第十次见面，4.18上海，13分钟
+1. 拍照时长5min，聊天时长8min
+
+第十一次见面，4.24杭州，6分钟
+1. 拍照时长1min，聊天时长5min
+
+第十二次见面，4.25上海，12分钟
+1. 拍照时长7min，聊天时长5min
+
+第十三次见面，4.26上海，12分钟
+1. 拍照时长3min，聊天时长9min
+
+
+2026.1.16～2026.4.26总计见面176分钟，在128分钟只有我和你的时间里，我们拍照48.5min，聊天79.5min。</div></section>
+
+  <section class="hero footer"><div class="badge">最后一页</div><h1>所以，讲李貌</h1><p>如果你之后真的暂时不接活动了，那这份记录就先替我留下来。<br>它不是为了证明什么，只是想让你知道：你被我认真记住过，也希望你再多记住我一点。</p></section>
+</main>
+<script>
+const labels=['1.16 上海','1.17 杭州','1.24 杭州','1.25 无锡','1.31 上海','2.28 杭州','3.14 杭州','4.4 杭州','4.12 昆山','4.18 上海','4.24 杭州','4.25 上海','4.26 上海'];
+const photo=[1,4.5,3,5,6,5,3.5,3,1.5,5,1,7,3];
+const chat=[8,5.5,0,4,3,7,11.5,12,1.5,8,5,5,9];
+const pink='#d88984', peach='#f3c7bd', brown='#7f6862';
+new Chart(document.getElementById('timeChart'),{type:'bar',data:{labels,datasets:[{label:'拍照',data:photo,backgroundColor:peach,borderRadius:8},{label:'聊天',data:chat,backgroundColor:pink,borderRadius:8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:brown}}},scales:{x:{stacked:true,ticks:{color:brown},grid:{display:false}},y:{stacked:true,title:{display:true,text:'分钟'},ticks:{color:brown},grid:{color:'#f2ded8'}}}}});
+new Chart(document.getElementById('pieChart'),{type:'doughnut',data:{labels:['拍照 48.5min','聊天 79.5min'],datasets:[{data:[48.5,79.5],backgroundColor:[peach,pink],borderColor:'#fff',borderWidth:4}]},options:{responsive:true,maintainAspectRatio:false,cutout:'58%',plugins:{legend:{position:'bottom',labels:{color:brown,font:{size:14}}}}}});
+new Chart(document.getElementById('rankChart'),{type:'bar',data:{labels:['你说我笨蛋','讲李貌哥哥好聪明','性格好','讲李貌哥哥好man啊','和你超有氛围感','夸团子','眼睛比心','收下巴','手黑手白争论','夸你好小的脸','握手分担热量','沫宸','贴脸拍','捧脸拍','夸你帅'],datasets:[{label:'次数',data:[1,1,1,2,2,3,4,4,5,8,8,9,10,10,10],backgroundColor:pink,borderRadius:8}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:brown},grid:{color:'#f2ded8'}},y:{ticks:{color:brown},grid:{display:false}}}}});
+</script>
+</body>
+</html>
